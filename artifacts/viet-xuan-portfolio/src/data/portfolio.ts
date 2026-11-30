@@ -463,7 +463,7 @@ export const timeline: Record<Lang, TimelineStage[]> = {
 
 export const dictionary = {
   vi: {
-    metaTitle: 'Nguyễn Xuân Việt — Backend-Focused Fullstack Developer',
+    metaTitle: 'Nguyễn Xuân Việt · Portfolio',
     metaDescription:
       'Portfolio cá nhân của Nguyễn Xuân Việt — lập trình viên Fullstack thiên về Backend xây dựng API đáng tin cậy và phần mềm thực tế với NestJS, Spring Boot, PostgreSQL và React.',
     nav: [
@@ -552,7 +552,7 @@ export const dictionary = {
     },
   },
   en: {
-    metaTitle: 'Viet Xuan Nguyen — Backend-Focused Fullstack Developer',
+    metaTitle: 'Viet Xuan Nguyen · Portfolio',
     metaDescription:
       'Portfolio of Viet Xuan Nguyen — a backend-focused full-stack developer building dependable APIs and practical software products with NestJS, Spring Boot, PostgreSQL, and React.',
     nav: [
