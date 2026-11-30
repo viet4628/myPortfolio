@@ -1,5 +1,3 @@
-minimumReleaseAge: 1440
-
 packages:
   - artifacts/*
 
@@ -16,10 +14,3 @@ catalog:
   tailwindcss: ^4.1.14
   vite: ^7.3.2
   zod: ^3.25.76
-
-autoInstallPeers: false
-
-onlyBuiltDependencies:
-  - '@swc/core'
-  - esbuild
-  - unrs-resolver
