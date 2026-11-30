@@ -1,0 +1,8 @@
+{
+  "name": "viet-xuan-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./artifacts/viet-xuan-portfolio/dist/public",
+    "not_found_handling": "single-page-application"
+  }
+}
