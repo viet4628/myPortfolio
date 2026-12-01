@@ -1,7 +1,6 @@
 import type { ComponentType } from 'react';
 import {
   BriefcaseBusiness,
-  CircuitBoard,
   Code2,
   Cpu,
   Database,
@@ -68,6 +67,39 @@ function MentorWatermarkIcon({
   );
 }
 
+function InternshipWatermarkIcon({
+  className,
+  size = 270,
+  strokeWidth = 0.9,
+}: WatermarkIconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* Briefcase in back-right */}
+      <path d="M9.6 6.2V4.6C9.6 4.1 10 3.7 10.5 3.7H15.5C16 3.7 16.4 4.1 16.4 4.6V6.2" />
+      <rect x="5.8" y="6.2" width="14.4" height="11.2" rx="1.7" />
+      <path d="M5.8 9.6L11.8 11.7" />
+      <path d="M14.2 11.7L20.2 9.6" />
+      <rect x="11.8" y="10.7" width="2.4" height="2.4" rx="0.4" fill="var(--card)" />
+      {/* Graduation cap overlapping front bottom-left */}
+      <path d="M4.8 15.6V18.6C4.8 19.6 6.3 20.4 8.2 20.4C10.1 20.4 11.6 19.6 11.6 18.6V15.6" fill="var(--card)" />
+      <path d="M2.2 14.3L8.2 11.6L14.2 14.3L8.2 17.0Z" fill="var(--card)" />
+      <path d="M2.8 14.6V19.6" />
+      <circle cx="2.8" cy="20.1" r="0.55" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 const iconMap: Record<SkillGroup['iconKey'], typeof Server> = {
   server: Server,
   database: Database,
@@ -84,7 +116,7 @@ const timelineWatermarks: readonly {
   { Icon: GraduationCap, tone: 'teal' },
   { Icon: Trophy, tone: 'gold' },
   { Icon: MentorWatermarkIcon, tone: 'teal' },
-  { Icon: CircuitBoard, tone: 'teal' },
+  { Icon: InternshipWatermarkIcon, tone: 'teal' },
   { Icon: Rocket, tone: 'sky' },
 ];
 
