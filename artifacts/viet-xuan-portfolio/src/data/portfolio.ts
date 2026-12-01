@@ -26,8 +26,6 @@ export interface TimelineStage {
   subtitle?: string;
   bullets: string[];
   tags: string[];
-  repoUrl?: string;
-  repoLabel?: string;
 }
 
 export interface SkillGroup {
@@ -410,8 +408,6 @@ export const timeline: Record<Lang, TimelineStage[]> = {
         'Xây dựng dự án Self-Balancing Robot (Hoverbot STM32 FOC) sử dụng STM32F411, thuật toán cân bằng LQR/PID và ESP32 làm Web Joystick & Telemetry qua UART.',
       ],
       tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
-      repoUrl: 'https://github.com/viet4628/self_balancing_robot',
-      repoLabel: 'github.com/viet4628/self_balancing_robot',
     },
     {
       stage: 'Giai đoạn 05 · Kinh nghiệm sản phẩm',
@@ -471,8 +467,6 @@ export const timeline: Record<Lang, TimelineStage[]> = {
         'Built a high-power Self-Balancing Robot (Hoverbot STM32 FOC) powered by STM32F411 with LQR/PID balancing control and an ESP32 Web Joystick & Telemetry bridge over UART.',
       ],
       tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
-      repoUrl: 'https://github.com/viet4628/self_balancing_robot',
-      repoLabel: 'github.com/viet4628/self_balancing_robot',
     },
     {
       stage: 'Stage 05 · Production Engineering',

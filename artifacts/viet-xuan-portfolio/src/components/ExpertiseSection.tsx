@@ -4,7 +4,6 @@ import {
   Code2,
   Cpu,
   Database,
-  ExternalLink,
   GraduationCap,
   Layers,
   Server,
@@ -12,7 +11,6 @@ import {
   Terminal,
   Trophy,
 } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
 import {
   dictionary,
   services,
@@ -131,21 +129,6 @@ export function ExpertiseSection({ lang }: ExpertiseSectionProps) {
                           <span key={tag}>{tag}</span>
                         ))}
                       </div>
-                      {stage.repoUrl && (
-                        <div className="timeline-links">
-                          <a
-                            className="timeline-repo-pill"
-                            href={stage.repoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            data-testid="link-sysmac-robot-repo"
-                          >
-                            <FaGithub size={13} />
-                            <span>{stage.repoLabel ?? stage.repoUrl}</span>
-                            <ExternalLink size={12} />
-                          </a>
-                        </div>
-                      )}
                     </div>
                   </article>
                 </Reveal>
