@@ -1111,6 +1111,29 @@ textarea:focus-visible {
   color: var(--muted);
   font: 500 11px var(--mono);
 }
+.timeline-links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.timeline-repo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 212, 176, 0.09);
+  border: 1px solid rgba(16, 212, 176, 0.3);
+  color: var(--teal);
+  font: 500 11.5px var(--mono);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.timeline-repo-pill:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #051612;
+}
 
 /* Services / How I Can Help */
 .services-grid {

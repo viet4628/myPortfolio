@@ -26,6 +26,8 @@ export interface TimelineStage {
   subtitle?: string;
   bullets: string[];
   tags: string[];
+  repoUrl?: string;
+  repoLabel?: string;
 }
 
 export interface SkillGroup {
@@ -388,7 +390,20 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['CLB AIoT', 'Sinh viên Xuất sắc 2023–2025', 'Top 100 HDBank Hackathon 2025'],
     },
     {
-      stage: 'Giai đoạn 03 · Giảng dạy & Chia sẻ',
+      stage: 'Giai đoạn 03 · Thực tập Kỹ thuật',
+      period: '04/2025 — 07/2025',
+      title: 'Thực tập sinh Kỹ thuật — CTY Cổ phần SYSMAC',
+      subtitle: 'Thực nghiệm hệ thống nhúng & điều khiển · Self-Balancing Robot',
+      bullets: [
+        'Thực nghiệm kiến thức vi điều khiển, giao tiếp ngoại vi và điều khiển động cơ trên phần cứng thực tế.',
+        'Xây dựng dự án Self-Balancing Robot (Hoverbot STM32 FOC) sử dụng STM32F411, thuật toán cân bằng LQR/PID và ESP32 làm Web Joystick & Telemetry qua UART.',
+      ],
+      tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
+      repoUrl: 'https://github.com/viet4628/self_balancing_robot',
+      repoLabel: 'github.com/viet4628/self_balancing_robot',
+    },
+    {
+      stage: 'Giai đoạn 04 · Giảng dạy & Chia sẻ',
       period: '2025 — Hiện tại',
       title: 'Trợ giảng Lập trình — TOIDM Education',
       subtitle: 'Python · C++ · Cấu trúc dữ liệu & Giải thuật',
@@ -399,7 +414,7 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['Python', 'C++', 'DSA', 'Debugging', 'Mentoring'],
     },
     {
-      stage: 'Giai đoạn 04 · Kinh nghiệm sản phẩm',
+      stage: 'Giai đoạn 05 · Kinh nghiệm sản phẩm',
       period: '11/2025 — Hiện tại',
       title: 'Fullstack & Backend Developer — Nền tảng doanh nghiệp & IoT',
       subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
@@ -436,7 +451,20 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['AIoT Club', 'Outstanding Student 2023–2025', 'Top 100 HDBank Hackathon 2025'],
     },
     {
-      stage: 'Stage 03 · Teaching & Mentoring',
+      stage: 'Stage 03 · Engineering Internship',
+      period: '04/2025 — 07/2025',
+      title: 'Engineering Intern — SYSMAC Joint Stock Company',
+      subtitle: 'Embedded & Control Systems Lab · Self-Balancing Robot',
+      bullets: [
+        'Applied microcontroller fundamentals, peripheral communication, and motor control on real hardware.',
+        'Built a high-power Self-Balancing Robot (Hoverbot STM32 FOC) powered by STM32F411 with LQR/PID balancing control and an ESP32 Web Joystick & Telemetry bridge over UART.',
+      ],
+      tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
+      repoUrl: 'https://github.com/viet4628/self_balancing_robot',
+      repoLabel: 'github.com/viet4628/self_balancing_robot',
+    },
+    {
+      stage: 'Stage 04 · Teaching & Mentoring',
       period: '2025 — Present',
       title: 'Programming Teaching Assistant — TOIDM Education',
       subtitle: 'Python · C++ · Data Structures & Algorithms',
@@ -447,7 +475,7 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['Python', 'C++', 'DSA', 'Debugging', 'Mentoring'],
     },
     {
-      stage: 'Stage 04 · Production Engineering',
+      stage: 'Stage 05 · Production Engineering',
       period: '11/2025 — Present',
       title: 'Fullstack & Backend Developer — Business Platforms & IoT',
       subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
