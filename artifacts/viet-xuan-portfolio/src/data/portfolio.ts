@@ -56,11 +56,17 @@ export const profileConfig = {
   email: 'vietnguyen4628@gmail.com',
   githubUrl: 'https://github.com/viet4628',
   githubDisplay: 'github.com/viet4628',
-  linkedinUrl: '' as string,
-  linkedinDisplay: '',
+  linkedinUrl: 'https://www.linkedin.com/in/xuanviet',
+  linkedinDisplay: 'linkedin.com/in/xuanviet',
   avatarPath: 'images/profile-avatar.png',
   aboutAvatarPath: 'images/profile-avatar.png',
   watermarkText: 'PORTFOLIO',
+};
+
+export const contactFormConfig = {
+  // Optional: set VITE_WEB3FORMS_KEY to switch from FormSubmit to Web3Forms without code changes
+  web3formsKey: (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ?? '',
+  formSubmitEndpoint: `https://formsubmit.co/ajax/${profileConfig.email}`,
 };
 
 export const heroTechPills: { label: string; iconKey: 'server' | 'database' | 'code' | 'cpu' | 'layers' | 'box' }[] = [
@@ -541,6 +547,7 @@ export const dictionary = {
       'Mình đang tìm kiếm cơ hội Fresher / Junior Backend hoặc Fullstack Developer. Hãy nhắn tin trực tiếp hoặc kết nối qua các kênh bên dưới.',
     emailLabel: 'EMAIL',
     githubLabel: 'GITHUB',
+    linkedinLabel: 'LINKEDIN',
     locationLabel: 'ĐỊA ĐIỂM',
     locationValue: 'TP. Hồ Chí Minh, Việt Nam',
     followMe: 'KẾT NỐI',
@@ -550,12 +557,16 @@ export const dictionary = {
       topicPlaceholder: 'Chủ đề trao đổi (ví dụ: Tuyển dụng / Dự án)',
       messagePlaceholder: 'Nội dung lời nhắn...',
       submit: 'Gửi lời nhắn',
-      submitting: 'Đang xác thực...',
+      submitting: 'Đang gửi lời nhắn...',
       openMailClient: 'Mở ứng dụng Email',
-      successTitle: 'Đã ghi nhận lời nhắn!',
+      successTitle: 'Đã gửi lời nhắn thành công!',
       successDesc:
-        'Cảm ơn bạn đã liên hệ. Trang portfolio đang chạy static (chưa cấu hình endpoint gửi mail trên server), bạn có thể bấm nút bên dưới để mở ứng dụng Email đã điền sẵn nội dung.',
-      sendAnother: 'Gửi tin khác',
+        'Cảm ơn bạn đã liên hệ. Tin nhắn của bạn đã được chuyển thẳng tới hộp thư của mình — mình sẽ phản hồi trong thời gian sớm nhất.',
+      sendAnother: 'Gửi tin nhắn khác',
+      submitError:
+        'Không thể gửi trực tiếp lúc này. Bạn có thể thử lại hoặc mở ứng dụng Email đã điền sẵn nội dung bên dưới.',
+      activationRequired:
+        'Form chưa được kích hoạt: hãy mở hộp thư của chủ trang và bấm nút "Activate Form" trong email từ FormSubmit, sau đó gửi lại.',
       errors: {
         nameRequired: 'Vui lòng nhập họ tên (ít nhất 2 ký tự).',
         emailInvalid: 'Vui lòng nhập email hợp lệ.',
@@ -628,6 +639,7 @@ export const dictionary = {
       'Currently open to Fresher / Junior Backend or Fullstack Developer roles. Send a message below or connect through my direct channels.',
     emailLabel: 'EMAIL',
     githubLabel: 'GITHUB',
+    linkedinLabel: 'LINKEDIN',
     locationLabel: 'LOCATION',
     locationValue: 'Ho Chi Minh City, Vietnam',
     followMe: 'FOLLOW ME',
@@ -637,12 +649,16 @@ export const dictionary = {
       topicPlaceholder: 'Subject (e.g. Role / Collaboration)',
       messagePlaceholder: 'Your message...',
       submit: 'Send message',
-      submitting: 'Validating...',
+      submitting: 'Sending message...',
       openMailClient: 'Open in Email App',
-      successTitle: 'Message ready!',
+      successTitle: 'Message sent!',
       successDesc:
-        'Thank you for reaching out. Since this portfolio runs as a static build without a contact API endpoint, click below to launch your email client pre-filled with your message.',
+        'Thank you for reaching out. Your message has been delivered directly to my inbox — I will get back to you as soon as possible.',
       sendAnother: 'Send another message',
+      submitError:
+        'Unable to send directly right now. Please try again or open your pre-filled email client below.',
+      activationRequired:
+        'This contact endpoint needs one-time activation: open the owner inbox, click "Activate Form" in the FormSubmit email, and try again.',
       errors: {
         nameRequired: 'Please enter your name (at least 2 characters).',
         emailInvalid: 'Please enter a valid email address.',

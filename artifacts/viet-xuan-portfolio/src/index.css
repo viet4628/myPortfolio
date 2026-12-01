@@ -1303,9 +1303,61 @@ textarea:focus-visible {
   color: #FCA5A5;
   font-size: 11.5px;
 }
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-submit-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #FECACA;
+}
+.contact-submit-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #F87171;
+}
+.contact-submit-error-copy {
+  display: grid;
+  gap: 8px;
+}
+.contact-submit-error-copy p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.contact-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font: 600 12px var(--mono);
+  color: var(--teal);
+  transition: opacity 0.18s ease;
+}
+.contact-fallback-link:hover {
+  opacity: 0.82;
+}
 .submit-btn-full {
   width: 100%;
   height: 46px;
+}
+.spin-icon {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .contact-success {
   display: grid;

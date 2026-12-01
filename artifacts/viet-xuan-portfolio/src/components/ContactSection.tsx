@@ -1,14 +1,21 @@
 import { useState, type FormEvent } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   Send,
 } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { z } from 'zod';
-import { dictionary, profileConfig, type Lang } from '@/data/portfolio';
+import {
+  contactFormConfig,
+  dictionary,
+  profileConfig,
+  type Lang,
+} from '@/data/portfolio';
 import { Reveal } from './MotionPrimitives';
 
 interface ContactSectionProps {
@@ -24,9 +31,65 @@ interface FormValues {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
+async function sendContactEmail(values: FormValues, honeypot: string): Promise<void> {
+  const { web3formsKey, formSubmitEndpoint } = contactFormConfig;
+
+  if (web3formsKey) {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: web3formsKey,
+        from_name: values.name,
+        email: values.email,
+        subject: `[Portfolio] ${values.topic} — ${values.name}`,
+        message: values.message,
+        botcheck: honeypot,
+      }),
+    });
+    const data = (await response.json().catch(() => null)) as
+      | { success?: boolean; message?: string }
+      | null;
+    if (!response.ok || !data?.success) {
+      throw new Error(data?.message || 'Web3Forms request failed');
+    }
+    return;
+  }
+
+  const response = await fetch(formSubmitEndpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      name: values.name,
+      email: values.email,
+      topic: values.topic,
+      message: values.message,
+      _subject: `[Portfolio] ${values.topic} — ${values.name}`,
+      _replyto: values.email,
+      _template: 'table',
+      _honey: honeypot,
+    }),
+  });
+  const data = (await response.json().catch(() => null)) as
+    | { success?: boolean | string; message?: string }
+    | null;
+  const succeeded = data?.success === true || data?.success === 'true';
+  if (!response.ok || !succeeded) {
+    throw new Error(data?.message || 'FormSubmit request failed');
+  }
+}
+
 export function ContactSection({ lang }: ContactSectionProps) {
   const t = dictionary[lang];
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
   const [values, setValues] = useState<FormValues>({
     name: '',
     email: '',
@@ -48,9 +111,12 @@ export function ContactSection({ lang }: ContactSectionProps) {
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const parsed = buildSchema().safeParse(values);
     if (!parsed.success) {
@@ -66,10 +132,26 @@ export function ContactSection({ lang }: ContactSectionProps) {
     }
 
     setErrors({});
-    setStatus('submitting');
-    window.setTimeout(() => {
+    setSubmitError(null);
+
+    if (honeypot.trim()) {
       setStatus('success');
-    }, 300);
+      return;
+    }
+
+    setStatus('submitting');
+    try {
+      await sendContactEmail(parsed.data, honeypot);
+      setStatus('success');
+    } catch (err) {
+      setStatus('idle');
+      const rawMessage = err instanceof Error ? err.message.toLowerCase() : '';
+      setSubmitError(
+        rawMessage.includes('activation')
+          ? t.form.activationRequired
+          : t.form.submitError,
+      );
+    }
   };
 
   const mailtoHref = `mailto:${profileConfig.email}?subject=${encodeURIComponent(
@@ -81,6 +163,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const handleResetForm = () => {
     setValues({ name: '', email: '', topic: '', message: '' });
     setErrors({});
+    setSubmitError(null);
+    setHoneypot('');
     setStatus('idle');
   };
 
@@ -136,6 +220,27 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     <ExternalLink size={14} className="contact-ext-icon" aria-hidden="true" />
                   </a>
 
+                  {profileConfig.linkedinUrl && (
+                    <a
+                      className="contact-channel-row is-link"
+                      href={profileConfig.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-testid="link-linkedin"
+                    >
+                      <div className="contact-channel-left">
+                        <div className="contact-icon-box" aria-hidden="true">
+                          <FaLinkedin size={18} />
+                        </div>
+                        <div>
+                          <small>{t.linkedinLabel}</small>
+                          <span>{profileConfig.linkedinDisplay}</span>
+                        </div>
+                      </div>
+                      <ExternalLink size={14} className="contact-ext-icon" aria-hidden="true" />
+                    </a>
+                  )}
+
                   <div className="contact-channel-row">
                     <div className="contact-channel-left">
                       <div className="contact-icon-box" aria-hidden="true">
@@ -160,6 +265,17 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   >
                     <FaGithub size={16} />
                   </a>
+                  {profileConfig.linkedinUrl && (
+                    <a
+                      className="social-circle"
+                      href={profileConfig.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="LinkedIn"
+                    >
+                      <FaLinkedin size={16} />
+                    </a>
+                  )}
                   <a
                     className="social-circle"
                     href={`mailto:${profileConfig.email}`}
@@ -181,10 +297,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     <h4>{t.form.successTitle}</h4>
                     <p>{t.form.successDesc}</p>
                     <div className="contact-success-actions">
-                      <a className="btn-teal" href={mailtoHref}>
-                        <Mail size={14} />
-                        <span>{t.form.openMailClient}</span>
-                      </a>
                       <button
                         type="button"
                         className="btn-dark"
@@ -196,6 +308,16 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   </div>
                 ) : (
                   <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                    <input
+                      type="text"
+                      name="_honey"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="contact-honeypot"
+                    />
                     <div className="form-row-2">
                       <div className="form-field">
                         <input
@@ -270,6 +392,19 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       )}
                     </div>
 
+                    {submitError && (
+                      <div className="contact-submit-error" role="alert">
+                        <AlertCircle size={16} aria-hidden="true" />
+                        <div className="contact-submit-error-copy">
+                          <p>{submitError}</p>
+                          <a className="contact-fallback-link" href={mailtoHref}>
+                            <Mail size={13} />
+                            <span>{t.form.openMailClient}</span>
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
                     <button
                       type="submit"
                       className="btn-teal submit-btn-full"
@@ -279,7 +414,11 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       <span>
                         {status === 'submitting' ? t.form.submitting : t.form.submit}
                       </span>
-                      <Send size={14} />
+                      {status === 'submitting' ? (
+                        <Loader2 size={14} className="spin-icon" aria-hidden="true" />
+                      ) : (
+                        <Send size={14} aria-hidden="true" />
+                      )}
                     </button>
                   </form>
                 )}
