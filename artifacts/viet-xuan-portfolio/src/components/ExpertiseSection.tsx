@@ -40,9 +40,9 @@ const iconMap: Record<SkillGroup['iconKey'], typeof Server> = {
 const timelineWatermarks = [
   { Icon: GraduationCap, tone: 'teal' },
   { Icon: Trophy, tone: 'gold' },
-  { Icon: Bot, tone: 'sky' },
   { Icon: Terminal, tone: 'teal' },
   { Icon: ServerCog, tone: 'sky' },
+  { Icon: Bot, tone: 'teal' },
 ] as const;
 
 export function ExpertiseSection({ lang }: ExpertiseSectionProps) {
