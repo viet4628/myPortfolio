@@ -1,13 +1,13 @@
 import {
-  Bot,
   BriefcaseBusiness,
+  CircuitBoard,
   Code2,
   Cpu,
   Database,
   GraduationCap,
   Layers,
+  Rocket,
   Server,
-  ServerCog,
   Terminal,
   Trophy,
 } from 'lucide-react';
@@ -39,8 +39,8 @@ const timelineWatermarks = [
   { Icon: GraduationCap, tone: 'teal' },
   { Icon: Trophy, tone: 'gold' },
   { Icon: Terminal, tone: 'teal' },
-  { Icon: Bot, tone: 'teal' },
-  { Icon: ServerCog, tone: 'sky' },
+  { Icon: CircuitBoard, tone: 'teal' },
+  { Icon: Rocket, tone: 'sky' },
 ] as const;
 
 export function ExpertiseSection({ lang }: ExpertiseSectionProps) {
@@ -106,7 +106,7 @@ export function ExpertiseSection({ lang }: ExpertiseSectionProps) {
                     >
                       <WmIcon
                         className="timeline-watermark-icon"
-                        size={310}
+                        size={270}
                         strokeWidth={0.9}
                       />
                     </div>
