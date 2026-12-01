@@ -1,10 +1,6 @@
 import { Cpu, Database, Layers, Server } from 'lucide-react';
-import {
-  aboutFeatures,
-  dictionary,
-  profileConfig,
-  type Lang,
-} from '@/data/portfolio';
+import { aboutFeatures, dictionary, type Lang } from '@/data/portfolio';
+import { AboutProfileCard } from './AboutProfileCard';
 import { Reveal } from './MotionPrimitives';
 
 interface AboutSectionProps {
@@ -25,19 +21,8 @@ export function AboutSection({ lang }: AboutSectionProps) {
     <section className="section-block" id="about">
       <div className="wrap">
         <div className="about-grid">
-          <Reveal delay={0.04}>
-            <div className="about-portrait-wrap">
-              <img
-                className="about-portrait-img"
-                src={`${import.meta.env.BASE_URL}${profileConfig.avatarPath}`}
-                alt={
-                  lang === 'vi'
-                    ? 'Ảnh đại diện của Nguyễn Xuân Việt'
-                    : 'Portrait of Viet Xuan Nguyen'
-                }
-                data-testid="img-profile-avatar"
-              />
-            </div>
+          <Reveal delay={0.04} className="about-reveal-col">
+            <AboutProfileCard lang={lang} />
           </Reveal>
 
           <Reveal delay={0.1}>

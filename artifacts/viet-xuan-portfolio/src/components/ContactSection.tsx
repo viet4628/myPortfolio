@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import {
-  Check,
   CheckCircle2,
-  Copy,
   ExternalLink,
   Mail,
   MapPin,
@@ -28,7 +26,6 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 export function ContactSection({ lang }: ContactSectionProps) {
   const t = dictionary[lang];
-  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [values, setValues] = useState<FormValues>({
     name: '',
@@ -37,16 +34,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profileConfig.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${profileConfig.email}`;
-    }
-  };
 
   const buildSchema = () =>
     z.object({
@@ -113,29 +100,22 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 <p>{t.contactPanelDesc}</p>
 
                 <div className="contact-channels">
-                  <div className="contact-channel-row">
+                  <a
+                    className="contact-channel-row is-link"
+                    href={`mailto:${profileConfig.email}`}
+                    data-testid="link-email"
+                  >
                     <div className="contact-channel-left">
                       <div className="contact-icon-box" aria-hidden="true">
                         <Mail size={17} />
                       </div>
                       <div>
                         <small>{t.emailLabel}</small>
-                        <a href={`mailto:${profileConfig.email}`}>
-                          {profileConfig.email}
-                        </a>
+                        <span>{profileConfig.email}</span>
                       </div>
                     </div>
-                    <button
-                      className="copy-btn"
-                      type="button"
-                      onClick={copyEmail}
-                      aria-label={copied ? t.copied : t.copy}
-                      data-testid="button-copy-email"
-                    >
-                      {copied ? <Check size={13} /> : <Copy size={13} />}
-                      <span>{copied ? t.copied : t.copy}</span>
-                    </button>
-                  </div>
+                    <ExternalLink size={14} className="contact-ext-icon" aria-hidden="true" />
+                  </a>
 
                   <a
                     className="contact-channel-row is-link"

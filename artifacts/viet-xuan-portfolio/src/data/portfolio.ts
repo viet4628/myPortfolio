@@ -58,7 +58,8 @@ export const profileConfig = {
   githubDisplay: 'github.com/viet4628',
   linkedinUrl: '' as string,
   linkedinDisplay: '',
-  avatarPath: 'images/profile-avatar.jpg',
+  avatarPath: 'images/profile-avatar.png',
+  aboutAvatarPath: 'images/profile-avatar.png',
   watermarkText: 'PORTFOLIO',
 };
 
@@ -543,8 +544,6 @@ export const dictionary = {
     locationLabel: 'ĐỊA ĐIỂM',
     locationValue: 'TP. Hồ Chí Minh, Việt Nam',
     followMe: 'KẾT NỐI',
-    copy: 'Sao chép',
-    copied: 'Đã chép',
     form: {
       namePlaceholder: 'Họ và tên của bạn',
       emailPlaceholder: 'Email của bạn',
@@ -632,8 +631,6 @@ export const dictionary = {
     locationLabel: 'LOCATION',
     locationValue: 'Ho Chi Minh City, Vietnam',
     followMe: 'FOLLOW ME',
-    copy: 'Copy',
-    copied: 'Copied',
     form: {
       namePlaceholder: 'Your name',
       emailPlaceholder: 'Your email',

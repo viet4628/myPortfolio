@@ -4,7 +4,6 @@ import {
   Code2,
   Cpu,
   Database,
-  GraduationCap,
   Layers,
   Rocket,
   Server,
@@ -29,6 +28,36 @@ interface WatermarkIconProps {
   className?: string;
   size?: number;
   strokeWidth?: number;
+}
+
+function EducationWatermarkIcon({
+  className,
+  size = 270,
+  strokeWidth = 0.9,
+}: WatermarkIconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* Cap base matching the internship graduation cap */}
+      <path d="M6.4 11.7V16.6C6.4 18.2 8.9 19.5 12 19.5C15.1 19.5 17.6 18.2 17.6 16.6V11.7" />
+      {/* Clean mortarboard diamond */}
+      <path d="M2.4 9.5L12 5.1L21.6 9.5L12 13.9Z" fill="var(--card)" />
+      {/* Straight hanging tassel from the left corner tip */}
+      <path d="M3.3 9.9V17.4" />
+      <circle cx="3.3" cy="18.2" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M2.6 20.6L3.3 18.9L4.0 20.6" />
+    </svg>
+  );
 }
 
 function MentorWatermarkIcon({
@@ -113,7 +142,7 @@ const timelineWatermarks: readonly {
   Icon: ComponentType<WatermarkIconProps>;
   tone: 'teal' | 'gold' | 'sky';
 }[] = [
-  { Icon: GraduationCap, tone: 'teal' },
+  { Icon: EducationWatermarkIcon, tone: 'teal' },
   { Icon: Trophy, tone: 'gold' },
   { Icon: MentorWatermarkIcon, tone: 'teal' },
   { Icon: InternshipWatermarkIcon, tone: 'teal' },
