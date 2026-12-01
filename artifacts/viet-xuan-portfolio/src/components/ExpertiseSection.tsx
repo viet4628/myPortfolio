@@ -41,8 +41,8 @@ const timelineWatermarks = [
   { Icon: GraduationCap, tone: 'teal' },
   { Icon: Trophy, tone: 'gold' },
   { Icon: Terminal, tone: 'teal' },
-  { Icon: ServerCog, tone: 'sky' },
   { Icon: Bot, tone: 'teal' },
+  { Icon: ServerCog, tone: 'sky' },
 ] as const;
 
 export function ExpertiseSection({ lang }: ExpertiseSectionProps) {

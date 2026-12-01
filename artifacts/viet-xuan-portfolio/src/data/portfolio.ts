@@ -401,19 +401,7 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['Python', 'C++', 'DSA', 'Debugging', 'Mentoring'],
     },
     {
-      stage: 'Giai đoạn 04 · Kinh nghiệm sản phẩm',
-      period: '11/2025 — Hiện tại',
-      title: 'Fullstack & Backend Developer — Nền tảng doanh nghiệp & IoT',
-      subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
-      bullets: [
-        'Đất Lành Nông Thịnh (11/2025 – 05/2026): nền tảng bán hàng đa kho & app tài xế React Native sử dụng NestJS, MySQL, Redis.',
-        'NotaryMS (05/2026 – nay): số hóa quy trình công chứng, giảm ~75% thời gian chuẩn bị hồ sơ với NestJS, PostgreSQL & Docker.',
-        'Smart Home IoT Platform: kiến trúc điều khiển thiết bị thời gian thực Java 21 / Spring Boot qua MQTT & ESP32.',
-      ],
-      tags: ['NestJS', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'MQTT'],
-    },
-    {
-      stage: 'Giai đoạn 05 · Thực tập Kỹ thuật',
+      stage: 'Giai đoạn 04 · Thực tập Kỹ thuật',
       period: '04/2026 — 07/2026',
       title: 'Thực tập sinh Kỹ thuật — CTY Cổ phần SYSMAC',
       subtitle: 'Thực nghiệm hệ thống nhúng & điều khiển · Self-Balancing Robot',
@@ -424,6 +412,18 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
       repoUrl: 'https://github.com/viet4628/self_balancing_robot',
       repoLabel: 'github.com/viet4628/self_balancing_robot',
+    },
+    {
+      stage: 'Giai đoạn 05 · Kinh nghiệm sản phẩm',
+      period: '11/2025 — Hiện tại',
+      title: 'Fullstack & Backend Developer — Nền tảng doanh nghiệp & IoT',
+      subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
+      bullets: [
+        'Đất Lành Nông Thịnh (11/2025 – 05/2026): nền tảng bán hàng đa kho & app tài xế React Native sử dụng NestJS, MySQL, Redis.',
+        'NotaryMS (05/2026 – nay): số hóa quy trình công chứng, giảm ~75% thời gian chuẩn bị hồ sơ với NestJS, PostgreSQL & Docker.',
+        'Smart Home IoT Platform: kiến trúc điều khiển thiết bị thời gian thực Java 21 / Spring Boot qua MQTT & ESP32.',
+      ],
+      tags: ['NestJS', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'MQTT'],
     },
   ],
   en: [
@@ -462,19 +462,7 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['Python', 'C++', 'DSA', 'Debugging', 'Mentoring'],
     },
     {
-      stage: 'Stage 04 · Production Engineering',
-      period: '11/2025 — Present',
-      title: 'Fullstack & Backend Developer — Business Platforms & IoT',
-      subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
-      bullets: [
-        'Đất Lành Nông Thịnh (11/2025 – 05/2026): multi-warehouse commerce & React Native driver app powered by NestJS, MySQL & Redis.',
-        'NotaryMS (05/2026 – Present): digitized notary workflows, reducing document prep time by ≈75% with NestJS, PostgreSQL & Docker.',
-        'Smart Home IoT Platform: real-time Java 21 / Spring Boot device control architecture over MQTT & ESP32.',
-      ],
-      tags: ['NestJS', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'MQTT'],
-    },
-    {
-      stage: 'Stage 05 · Engineering Internship',
+      stage: 'Stage 04 · Engineering Internship',
       period: '04/2026 — 07/2026',
       title: 'Engineering Intern — SYSMAC Joint Stock Company',
       subtitle: 'Embedded & Control Systems Lab · Self-Balancing Robot',
@@ -485,6 +473,18 @@ export const timeline: Record<Lang, TimelineStage[]> = {
       tags: ['STM32F411', 'ESP32', 'C', 'LQR / PID', 'UART', 'Hoverboard FOC'],
       repoUrl: 'https://github.com/viet4628/self_balancing_robot',
       repoLabel: 'github.com/viet4628/self_balancing_robot',
+    },
+    {
+      stage: 'Stage 05 · Production Engineering',
+      period: '11/2025 — Present',
+      title: 'Fullstack & Backend Developer — Business Platforms & IoT',
+      subtitle: 'NotaryMS · Đất Lành Nông Thịnh · Smart Home IoT',
+      bullets: [
+        'Đất Lành Nông Thịnh (11/2025 – 05/2026): multi-warehouse commerce & React Native driver app powered by NestJS, MySQL & Redis.',
+        'NotaryMS (05/2026 – Present): digitized notary workflows, reducing document prep time by ≈75% with NestJS, PostgreSQL & Docker.',
+        'Smart Home IoT Platform: real-time Java 21 / Spring Boot device control architecture over MQTT & ESP32.',
+      ],
+      tags: ['NestJS', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'MQTT'],
     },
   ],
 };
