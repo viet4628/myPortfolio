@@ -6,7 +6,6 @@ export interface Project {
   tag: Record<Lang, string>;
   role: Record<Lang, string>;
   period: string;
-  status: Record<Lang, string>;
   summary: Record<Lang, string>;
   details: Record<Lang, string>;
   highlights: Record<Lang, string[]>;
@@ -16,7 +15,6 @@ export interface Project {
   url: string;
   urlLabel: string;
   repoUrl?: string;
-  accentColor: string;
 }
 
 export interface TimelineStage {
@@ -58,8 +56,9 @@ export const profileConfig = {
   githubDisplay: 'github.com/viet4628',
   linkedinUrl: 'https://www.linkedin.com/in/xuanviet',
   linkedinDisplay: 'linkedin.com/in/xuanviet',
-  avatarPath: 'images/profile-avatar.png',
-  aboutAvatarPath: 'images/profile-avatar.png',
+  avatarPath: 'images/profile-avatar.webp',
+  aboutAvatarPath: 'images/profile-avatar.webp',
+  cvUrl: '/cv',
   watermarkText: 'PORTFOLIO',
 };
 
@@ -69,15 +68,15 @@ export const contactFormConfig = {
   formSubmitEndpoint: `https://formsubmit.co/ajax/${profileConfig.email}`,
 };
 
-export const heroTechPills: { label: string; iconKey: 'server' | 'database' | 'code' | 'cpu' | 'layers' | 'box' }[] = [
-  { label: 'NestJS', iconKey: 'server' },
-  { label: 'Spring Boot', iconKey: 'server' },
-  { label: 'TypeScript', iconKey: 'code' },
-  { label: 'PostgreSQL', iconKey: 'database' },
-  { label: 'Redis', iconKey: 'database' },
-  { label: 'React', iconKey: 'layers' },
-  { label: 'Docker', iconKey: 'box' },
-  { label: 'MQTT / IoT', iconKey: 'cpu' },
+export const heroTechPills: { label: string }[] = [
+  { label: 'NestJS' },
+  { label: 'Spring Boot' },
+  { label: 'TypeScript' },
+  { label: 'PostgreSQL' },
+  { label: 'Redis' },
+  { label: 'React' },
+  { label: 'Docker' },
+  { label: 'MQTT / IoT' },
 ];
 
 export const aboutFeatures: AboutFeature[] = [
@@ -125,7 +124,6 @@ export const projects: Project[] = [
       en: 'Backend & Fullstack Developer',
     },
     period: '05/2026 — PRESENT',
-    status: { vi: 'Đang vận hành', en: 'Live product' },
     summary: {
       vi: 'Số hóa toàn bộ quy trình hồ sơ, sổ công chứng và tác vụ hành chính cho văn phòng công chứng, giúp giảm ≈75% thời gian chuẩn bị hồ sơ.',
       en: 'Digitizes case files, notarial registers, and administrative workflows for a notary office, cutting document prep time by ≈75%.',
@@ -154,7 +152,6 @@ export const projects: Project[] = [
     stack: ['NestJS', 'TypeORM', 'PostgreSQL', 'React', 'Docker'],
     url: 'https://vpccsodaklak.vn',
     urlLabel: 'vpccsodaklak.vn',
-    accentColor: '#10D4B0',
   },
   {
     id: 'nongthinh',
@@ -165,7 +162,6 @@ export const projects: Project[] = [
       en: 'Fullstack Developer',
     },
     period: '11/2025 — 05/2026',
-    status: { vi: 'Đang vận hành', en: 'Live product' },
     summary: {
       vi: 'Nền tảng bán phân bón và điều phối đa kho kết nối website khách hàng, cổng quản trị React, kinh doanh và ứng dụng tài xế React Native.',
       en: 'A fertilizer commerce and multi-warehouse fulfillment platform linking customer web, React admin, sales ops, and React Native driver apps.',
@@ -194,7 +190,6 @@ export const projects: Project[] = [
     stack: ['NestJS', 'MySQL', 'Redis', 'React', 'React Native'],
     url: 'https://nongthinh.vn',
     urlLabel: 'nongthinh.vn',
-    accentColor: '#F59E0B',
   },
   {
     id: 'smart-home-iot',
@@ -205,7 +200,6 @@ export const projects: Project[] = [
       en: 'System Architect & Backend Developer',
     },
     period: 'PERSONAL PROJECT',
-    status: { vi: 'Dự án cá nhân', en: 'Personal project' },
     summary: {
       vi: 'Nền tảng quản lý và tự động hóa thiết bị thông minh, kết nối phần cứng ESP32 với backend Java 21 / Spring Boot qua giao thức MQTT độ trễ thấp.',
       en: 'An IoT device management and automation platform connecting ESP32 hardware to a Java 21 / Spring Boot backend over low-latency MQTT.',
@@ -235,7 +229,6 @@ export const projects: Project[] = [
     url: 'https://github.com/viet4628/Smart-Home-IoT-Platform',
     urlLabel: 'github.com/viet4628',
     repoUrl: 'https://github.com/viet4628/Smart-Home-IoT-Platform',
-    accentColor: '#38BDF8',
   },
   {
     id: 'hackathon-aiot',
@@ -246,7 +239,6 @@ export const projects: Project[] = [
       en: 'Developer & Mentor',
     },
     period: '2022 — PRESENT',
-    status: { vi: 'Top 100 · TA', en: 'Top 100 · TA' },
     summary: {
       vi: 'Tổng hợp các giải pháp thuật toán, tài liệu chuyên môn CLB AIoT (HUTECH) và chương trình trợ giảng C++, Python, DSA tại TOIDM Education.',
       en: 'Algorithmic problem-solving from Top 100 HDBank Hackathon 2025, HUTECH AIoT Club materials, and C++/Python/DSA mentoring at TOIDM Education.',
@@ -275,7 +267,6 @@ export const projects: Project[] = [
     stack: ['Python', 'C++', 'Java', 'DSA', 'System Design'],
     url: 'https://github.com/viet4628',
     urlLabel: 'github.com/viet4628',
-    accentColor: '#A78BFA',
   },
 ];
 
@@ -502,13 +493,15 @@ export const dictionary = {
       { label: 'Chuyên môn', href: '#expertise', id: 'expertise' },
       { label: 'Liên hệ', href: '#contact', id: 'contact' },
     ],
-    heroBadges: ['03+ Hệ thống vận hành thật', 'GPA 3.57 · Top 100 Hackathon'],
+    heroBadges: ['02 Hệ thống đang vận hành', 'GPA 3.57 · Top 100 Hackathon'],
     heroGreeting: 'Xin chào, tôi là',
     heroName: 'Nguyễn Xuân Việt',
     heroLead:
       'Lập trình viên Fullstack thiên về Backend. Mình thiết kế API rõ ràng với NestJS & Spring Boot, chuẩn hóa dữ liệu PostgreSQL/Redis và hoàn thiện giao diện React giúp đội ngũ vận hành nhanh và chính xác hơn.',
     heroCtaPrimary: 'Liên hệ',
     heroCtaSecondary: 'Xem dự án',
+    heroCvView: 'Xem CV',
+    heroCvDownload: 'Tải CV',
     heroRoleEyebrow: 'BACKEND-FOCUSED',
     heroRoleLine1: 'FULLSTACK',
     heroRoleLine2: 'DEVELOPER',
@@ -518,11 +511,11 @@ export const dictionary = {
     aboutTitleAccent: 'TÔI.',
     aboutRoleTag: 'Backend Developer,\nProblem Solver.',
     aboutLead:
-      'Sinh viên năm cuối ngành Học máy và Ứng dụng tại Đại học Công nghệ TP.HCM (HUTECH), đam mê xây dựng hệ thống phần mềm vận hành ổn định từ cơ sở dữ liệu, API cho đến giao diện người dùng.',
+      'Theo học ngành Học máy và Ứng dụng tại Đại học Công nghệ TP.HCM (HUTECH, 2022–2026), đam mê xây dựng hệ thống phần mềm vận hành ổn định từ cơ sở dữ liệu, API cho đến giao diện người dùng.',
     aboutSubLead:
       'Mình đã trực tiếp triển khai nền tảng số hóa công chứng và thương mại đa kho thực tế, đồng thời là trợ giảng C++, Python và giải thuật tại TOIDM Education.',
     aboutStats: [
-      { value: '03+', label: 'HỆ THỐNG THỰC TẾ' },
+      { value: '02', label: 'HỆ THỐNG THỰC TẾ' },
       { value: '≈75%', label: 'GIẢM THỜI GIAN HỒ SƠ' },
       { value: '3.57', label: 'GPA TẠI HUTECH' },
     ],
@@ -565,8 +558,6 @@ export const dictionary = {
       sendAnother: 'Gửi tin nhắn khác',
       submitError:
         'Không thể gửi trực tiếp lúc này. Bạn có thể thử lại hoặc mở ứng dụng Email đã điền sẵn nội dung bên dưới.',
-      activationRequired:
-        'Form chưa được kích hoạt: hãy mở hộp thư của chủ trang và bấm nút "Activate Form" trong email từ FormSubmit, sau đó gửi lại.',
       errors: {
         nameRequired: 'Vui lòng nhập họ tên (ít nhất 2 ký tự).',
         emailInvalid: 'Vui lòng nhập email hợp lệ.',
@@ -594,13 +585,15 @@ export const dictionary = {
       { label: 'Expertise', href: '#expertise', id: 'expertise' },
       { label: 'Contact', href: '#contact', id: 'contact' },
     ],
-    heroBadges: ['03+ Production Systems', 'GPA 3.57 · Top 100 Hackathon'],
+    heroBadges: ['02 Production Systems', 'GPA 3.57 · Top 100 Hackathon'],
     heroGreeting: "Hello, I'm",
     heroName: 'Viet Xuan Nguyen',
     heroLead:
       'A backend-focused fullstack developer building clean NestJS & Spring Boot APIs, reliable PostgreSQL/Redis data models, and responsive React interfaces that help teams operate faster and with fewer errors.',
     heroCtaPrimary: 'Get in touch',
     heroCtaSecondary: 'View projects',
+    heroCvView: 'View CV',
+    heroCvDownload: 'Download CV',
     heroRoleEyebrow: 'BACKEND-FOCUSED',
     heroRoleLine1: 'FULLSTACK',
     heroRoleLine2: 'DEVELOPER',
@@ -610,11 +603,11 @@ export const dictionary = {
     aboutTitleAccent: 'ME.',
     aboutRoleTag: 'Backend Developer,\nProblem Solver.',
     aboutLead:
-      'Machine Learning & Applications student at HUTECH University in Ho Chi Minh City, focused on building dependable software end to end — from data schemas and APIs to clean user interfaces.',
+      'Machine Learning & Applications at HUTECH University in Ho Chi Minh City (2022–2026), focused on building dependable software end to end — from data schemas and APIs to clean user interfaces.',
     aboutSubLead:
       'I have shipped production platforms for notary offices and multi-warehouse commerce, while mentoring C++, Python, and Data Structures & Algorithms at TOIDM Education.',
     aboutStats: [
-      { value: '03+', label: 'PRODUCTION SYSTEMS' },
+      { value: '02', label: 'PRODUCTION SYSTEMS' },
       { value: '≈75%', label: 'FASTER CASE PREP' },
       { value: '3.57', label: 'HUTECH GPA / 4.0' },
     ],
@@ -657,8 +650,6 @@ export const dictionary = {
       sendAnother: 'Send another message',
       submitError:
         'Unable to send directly right now. Please try again or open your pre-filled email client below.',
-      activationRequired:
-        'This contact endpoint needs one-time activation: open the owner inbox, click "Activate Form" in the FormSubmit email, and try again.',
       errors: {
         nameRequired: 'Please enter your name (at least 2 characters).',
         emailInvalid: 'Please enter a valid email address.',

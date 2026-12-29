@@ -145,12 +145,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
       setStatus('success');
     } catch (err) {
       setStatus('idle');
-      const rawMessage = err instanceof Error ? err.message.toLowerCase() : '';
-      setSubmitError(
-        rawMessage.includes('activation')
-          ? t.form.activationRequired
-          : t.form.submitError,
-      );
+      // Provider details (e.g. FormSubmit activation) are for the site owner, not visitors.
+      console.error('Contact form:', err);
+      setSubmitError(t.form.submitError);
     }
   };
 

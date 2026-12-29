@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { dictionary, type Lang, type Project } from '@/data/portfolio';
 
@@ -10,31 +10,25 @@ interface ProjectModalProps {
 
 export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
   const t = dictionary[lang];
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!project) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [project, onClose]);
+    if (project) dialogRef.current?.showModal();
+  }, [project]);
 
   if (!project) return null;
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className="modal-backdrop"
+      aria-labelledby="project-dialog-title"
+      onClose={onClose}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <section
-        className="modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-dialog-title"
-      >
+      <section className="modal-card">
         <div className="modal-header">
           <div>
             <div className="modal-period-label">
@@ -42,7 +36,11 @@ export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
             </div>
             <h3 id="project-dialog-title">{project.name}</h3>
           </div>
-          <button className="modal-close" type="button" onClick={onClose}>
+          <button
+            className="modal-close"
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+          >
             <X size={14} />
             <span>{t.modal.close}</span>
           </button>
@@ -90,6 +88,6 @@ export function ProjectModal({ lang, project, onClose }: ProjectModalProps) {
           </div>
         </div>
       </section>
-    </div>
+    </dialog>
   );
 }

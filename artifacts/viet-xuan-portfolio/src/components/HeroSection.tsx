@@ -1,4 +1,4 @@
-import { ArrowRight, Award, Mail } from 'lucide-react';
+import { ArrowRight, Award, Download, FileText, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 import {
   dictionary,
@@ -55,6 +55,24 @@ export function HeroSection({ lang }: HeroSectionProps) {
               <a className="btn-dark" href="#projects" data-testid="hero-cta-projects">
                 <span>{t.heroCtaSecondary}</span>
                 <ArrowRight size={15} />
+              </a>
+              <a
+                className="btn-dark"
+                href={profileConfig.cvUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-testid="hero-cta-cv-view"
+              >
+                <FileText size={15} />
+                <span>{t.heroCvView}</span>
+              </a>
+              <a
+                className="btn-dark"
+                href={`${profileConfig.cvUrl}?download`}
+                data-testid="hero-cta-cv-download"
+              >
+                <Download size={15} />
+                <span>{t.heroCvDownload}</span>
               </a>
             </HeroReveal>
 
